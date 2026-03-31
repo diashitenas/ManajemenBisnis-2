@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Panduan Interaktif: Bisnis YouTube Shorts AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafaf9; /* stone-50 */
+            color: #292524; /* stone-800 */
+        }
+        
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            border-bottom: 4px solid #ea580c; /* orange-600 */
+            color: #ea580c;
+            font-weight: 700;
+        }
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .section-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 500px; 
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-12">
+
+<!-- Chosen Palette: Warm Neutrals with Orange/Emerald Accents (Stone-50 bg, Stone-800 text, Orange-600 primary, Emerald-600 secondary) -->
+<!-- Application Structure Plan: A tabbed "Playbook" layout. Tab 1 establishes the mindset/foundation. Tab 2 details the operational framework (POAC) with interactive tool selection and a performance target chart. Tab 3 outlines the marketing funnel (AISAS) using an interactive accordion. This linear progression (Mindset -> Operations -> Marketing) logically guides the user through the report's concepts, prioritizing step-by-step understanding over a dense dashboard. -->
+<!-- Visualization & Content Choices: 
+  - Goal: Inform on Business Concept -> Viz: Interactive Cards -> Interaction: Hover effects for engagement -> Justification: Breaks down abstract concepts into digestible blocks.
+  - Goal: Compare Target Metrics (Controlling) -> Viz: Bar Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Visually demonstrates the gap between average performance and required targets for success.
+  - Goal: Organize AI Tools (Organizing) -> Viz: Dynamic Selection UI -> Interaction: Click role to see tools -> Justification: Prevents text overload, makes tool discovery interactive.
+  - Goal: Explain Process (AISAS) -> Viz: Vertical Accordion -> Interaction: Click to expand steps -> Justification: Represents a funnel visually and controls information pacing.
+  - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. Uses HTML/CSS and Unicode emojis.
+-->
+
+<div class="max-w-5xl mx-auto pt-8 px-4 sm:px-6 lg:px-8">
+    
+    <header class="text-center mb-10">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-stone-900 mb-4 tracking-tight">Manajemen Bisnis YouTube Shorts & AI</h1>
+        <p class="text-lg text-stone-600 max-w-3xl mx-auto">Panduan interaktif untuk mengubah sudut pandang Anda dari sekadar "pembuat konten" menjadi seorang "pemilik bisnis konten" dengan efisiensi Kecerdasan Buatan.</p>
+    </header>
+
+    <nav class="flex justify-center border-b border-stone-300 mb-8 overflow-x-auto">
+        <button class="tab-btn active px-6 py-3 text-stone-500 font-medium text-lg whitespace-nowrap hover:text-orange-500" data-target="tab-mindset">1. Fondasi Bisnis</button>
+        <button class="tab-btn px-6 py-3 text-stone-500 font-medium text-lg whitespace-nowrap hover:text-orange-500" data-target="tab-poac">2. Sistem Operasi (POAC)</button>
+        <button class="tab-btn px-6 py-3 text-stone-500 font-medium text-lg whitespace-nowrap hover:text-orange-500" data-target="tab-aisas">3. Strategi Viral (AISAS)</button>
+    </nav>
+
+    <main>
+        
+        <section id="tab-mindset" class="section-content active">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">Membangun Mindset Kreator Bisnis</h2>
+                <p class="text-stone-600">Bagian ini menjelaskan inti dari apa itu bisnis dalam konteks pembuatan konten. Berhenti memandang YouTube sebagai hobi. Pahami tiga pilar utama aktivitas bisnis dan mengapa format Shorts adalah peluang aset digital yang sangat skalabel saat ini.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">🛠️</div>
+                    <h3 class="text-xl font-bold text-orange-600 mb-2">Menciptakan Nilai</h3>
+                    <p class="text-stone-600">Fokus pada pembuatan video Short yang menghibur, mengedukasi, atau menginspirasi audiens target Anda.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-xl font-bold text-orange-600 mb-2">Memberikan Nilai</h3>
+                    <p class="text-stone-600">Memanfaatkan algoritma YouTube secara optimal untuk mendistribusikan video tersebut ke layar penonton yang tepat.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h3 class="text-xl font-bold text-orange-600 mb-2">Menangkap Nilai</h3>
+                    <p class="text-stone-600">Mengubah *views* menjadi keuntungan melalui AdSense, *sponsorship*, afiliasi, atau penjualan produk.</p>
+                </div>
+            </div>
+
+            <!-- Bagian Baru: Bisnis Zaman Sekarang -->
+            <div class="bg-orange-50 p-8 rounded-2xl border border-orange-100 mb-10">
+                <h3 class="text-2xl font-bold mb-4 text-orange-800">Paradigma Bisnis Zaman Sekarang (Era Kreator)</h3>
+                <p class="text-stone-700 mb-6">Bisnis modern tidak lagi selalu membutuhkan ruko fisik, karyawan ratusan orang, atau modal miliaran rupiah. Di era digital, inti dari bisnis adalah <strong>memecahkan masalah audiens</strong> dan memperebutkan dua aset paling berharga di dunia maya: <strong>Perhatian (Attention)</strong> dan <strong>Kepercayaan (Trust)</strong>. Dengan kombinasi internet dan AI, siapa saja kini bisa membangun mesin bisnis berskala global dari meja kamar mereka.</p>
+                
+                <h4 class="font-bold text-lg text-stone-800 mb-4 flex items-center">
+                    <span class="mr-2">📝</span> Apa Saja yang Harus Dilakukan?
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-orange-100 hover:border-orange-300 transition-colors">
+                        <div class="flex items-center mb-2">
+                            <span class="text-2xl mr-3">🎯</span>
+                            <strong class="text-orange-700 text-lg">1. Kuasai Niche Spesifik</strong>
+                        </div>
+                        <p class="text-sm text-stone-600">Berhentilah mencoba membuat konten untuk "semua orang". Jadilah sumber hiburan atau edukasi terbaik untuk satu kelompok audiens yang spesifik (misal: pecinta kucing, investor pemula).</p>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-orange-100 hover:border-orange-300 transition-colors">
+                        <div class="flex items-center mb-2">
+                            <span class="text-2xl mr-3">🤖</span>
+                            <strong class="text-orange-700 text-lg">2. Gunakan Daya Ungkit (Leverage)</strong>
+                        </div>
+                        <p class="text-sm text-stone-600">Kerja keras saja tidak cukup. Anda harus bekerja cerdas dengan mendelegasikan tugas produksi kepada <strong>AI (Artificial Intelligence)</strong> dan menggunakan <strong>Algoritma</strong> sebagai distributor gratis Anda.</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-orange-100 hover:border-orange-300 transition-colors">
+                        <div class="flex items-center mb-2">
+                            <span class="text-2xl mr-3">🤝</span>
+                            <strong class="text-orange-700 text-lg">3. Bangun Kepercayaan (Trust)</strong>
+                        </div>
+                        <p class="text-sm text-stone-600">Berikan nilai dan manfaat secara gratis, konsisten, dan terus-menerus. Audiens modern sangat pintar; mereka hanya akan bertransaksi dengan orang/brand yang mereka kenal dan percaya.</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-orange-100 hover:border-orange-300 transition-colors">
+                        <div class="flex items-center mb-2">
+                            <span class="text-2xl mr-3">⚡</span>
+                            <strong class="text-orange-700 text-lg">4. Adaptasi Ekstra Cepat</strong>
+                        </div>
+                        <p class="text-sm text-stone-600">Tren berubah dalam hitungan hari. Algoritma diperbarui secara berkala. Pebisnis modern yang bertahan bukanlah yang paling besar, melainkan yang paling gesit membaca dan merespons data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Baru: Kenapa Bisnis Konten Video Worth It -->
+            <div class="bg-emerald-50 p-8 rounded-2xl border border-emerald-100 mb-10">
+                <h3 class="text-2xl font-bold mb-4 text-emerald-800">Mengapa Bisnis Konten Video Sangat "Worth It"?</h3>
+                <p class="text-stone-700 mb-6">Membangun bisnis digital berbasis konten (seperti video YouTube) menawarkan keuntungan tidak proporsional dibandingkan bisnis konvensional. Inilah alasan mengapa model bisnis ini sangat layak diperjuangkan:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex">
+                        <div class="flex-shrink-0 mt-1 mr-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center text-emerald-700 font-bold text-xl">💸</div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-stone-800">Risiko & Modal Nyaris Nol</h4>
+                            <p class="text-sm text-stone-600 mt-1">Tidak perlu sewa ruko, stok barang, atau menggaji karyawan di awal. Modal utama Anda hanyalah laptop/smartphone, internet, dan waktu luang. Jika gagal, Anda hanya kehilangan waktu, bukan miliaran rupiah.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex">
+                        <div class="flex-shrink-0 mt-1 mr-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center text-emerald-700 font-bold text-xl">🌱</div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-stone-800">Efek Penggandaan (Compounding)</h4>
+                            <p class="text-sm text-stone-600 mt-1">Video yang Anda unggah hari ini bisa terus ditonton dan menghasilkan uang (AdSense/Afiliasi) berbulan-bulan bahkan bertahun-tahun ke depan, layaknya menanam pohon yang terus berbuah saat Anda tidur.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex">
+                        <div class="flex-shrink-0 mt-1 mr-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center text-emerald-700 font-bold text-xl">🌍</div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-stone-800">Kebebasan Waktu & Lokasi</h4>
+                            <p class="text-sm text-stone-600 mt-1">Anda adalah bosnya. Anda bisa bekerja dari kamar tidur, kedai kopi, atau sambil liburan. Anda tidak terikat jam kerja 9-to-5 atau rutinitas terjebak kemacetan setiap pagi.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex">
+                        <div class="flex-shrink-0 mt-1 mr-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center text-emerald-700 font-bold text-xl">🐙</div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-stone-800">Membuka Banyak Pintu Rezeki</h4>
+                            <p class="text-sm text-stone-600 mt-1">Memiliki audiens ibarat memiliki "keran utama". Setelah keran ini mengalir (views tinggi), Anda bisa mengarahkannya untuk AdSense, berjualan <i>merchandise</i>, endorsement, hingga mempromosikan bisnis Anda yang lain secara gratis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-stone-100 p-8 rounded-2xl border border-stone-200">
+                <h3 class="text-2xl font-bold mb-6 text-center">Mengapa YouTube Shorts?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🏢</span>
+                        <div>
+                            <strong class="block text-lg">Aset Digital 24/7</strong>
+                            <span class="text-stone-600">Setiap video adalah "karyawan" yang bekerja tanpa henti mencari penonton baru.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">📈</span>
+                        <div>
+                            <strong class="block text-lg">Skalabilitas Tinggi</strong>
+                            <span class="text-stone-600">Modal membuat 1 video sama dengan biaya menjangkau 10 orang maupun 10 juta orang.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">⏱️</span>
+                        <div>
+                            <strong class="block text-lg">Tren Micro-Attention</strong>
+                            <span class="text-stone-600">Pasar masif audiens modern yang menyukai konten cepat saji di bawah 60 detik.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="tab-poac" class="section-content">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">Manajemen Operasional: Prinsip POAC & AI</h2>
+                <p class="text-stone-600">Jalankan channel Anda seperti sebuah pabrik konten. Bagian ini membedah kerangka kerja POAC (Planning, Organizing, Actuating, Controlling) dan mengintegrasikan Kecerdasan Buatan (AI) sebagai anggota tim operasional Anda untuk efisiensi massal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl border-l-4 border-emerald-500 shadow-sm">
+                        <h3 class="text-xl font-bold mb-2 flex items-center justify-between">
+                            <span>1. Planning (Perencanaan)</span>
+                            <span class="text-2xl">🎯</span>
+                        </h3>
+                        <ul class="list-disc list-inside text-stone-600 space-y-1">
+                            <li><strong>Niche:</strong> Tentukan target penonton (misal: fakta sejarah).</li>
+                            <li><strong>Monetisasi:</strong> Rencanakan cara channel menghasilkan uang.</li>
+                            <li><strong>Pilar Konten:</strong> 3-4 topik utama yang konsisten dibahas.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border-l-4 border-emerald-500 shadow-sm">
+                        <h3 class="text-xl font-bold mb-2 flex items-center justify-between">
+                            <span>2. Actuating (Pelaksanaan)</span>
+                            <span class="text-2xl">⚙️</span>
+                        </h3>
+                        <p class="text-stone-600 mb-2">Bangun SOP (Standard Operating Procedure) Produksi Massal.</p>
+                        <div class="bg-stone-50 p-3 rounded text-sm text-stone-700 font-mono">
+                            SOP Contoh:<br>
+                            - Senin: Riset 30 ide konten.<br>
+                            - Selasa: Generate Script & Voice Over.<br>
+                            - Rabu: Editing visual untuk stok 1 bulan.
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="space-y-6">
+                    <div class="bg-stone-800 text-stone-100 p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-4 flex items-center justify-between text-emerald-400">
+                            <span>3. Organizing (Tim AI Anda)</span>
+                            <span class="text-2xl">🤖</span>
+                        </h3>
+                        <p class="text-stone-300 text-sm mb-4">Pilih departemen untuk melihat tools AI yang digunakan.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button class="ai-role-btn px-3 py-1 bg-stone-700 hover:bg-emerald-600 rounded-full text-sm font-medium transition-colors" data-role="riset">Riset & Script</button>
+                            <button class="ai-role-btn px-3 py-1 bg-stone-700 hover:bg-emerald-600 rounded-full text-sm font-medium transition-colors" data-role="suara">Voice Over</button>
+                            <button class="ai-role-btn px-3 py-1 bg-stone-700 hover:bg-emerald-600 rounded-full text-sm font-medium transition-colors" data-role="visual">Visual</button>
+                            <button class="ai-role-btn px-3 py-1 bg-stone-700 hover:bg-emerald-600 rounded-full text-sm font-medium transition-colors" data-role="editor">Editor</button>
+                        </div>
+                        
+                        <div id="ai-tools-display" class="bg-stone-900 p-4 rounded border border-stone-700 min-h-[80px] flex items-center justify-center text-center">
+                            <span class="text-stone-400 italic">Klik departemen di atas.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="mt-8 bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                <h3 class="text-xl font-bold mb-2 flex items-center">
+                    <span class="mr-2 text-2xl">📊</span> 4. Controlling (Pengawasan Target Metrik)
+                </h3>
+                <p class="text-stone-600 mb-6 text-sm">Analisis kinerja melalui YouTube Studio. Grafik di bawah menunjukkan target kritis yang harus dicapai agar algoritma mendistribusikan video Anda secara luas.</p>
+                
+                <div class="chart-container">
+                    <canvas id="metricsChart"></canvas>
+                </div>
+                <div class="mt-4 text-center text-sm text-stone-500">
+                    <p><strong>APV (Average Percentage Viewed):</strong> Target >70% (Menonton sampai habis).</p>
+                    <p><strong>VVS (Viewed vs Swiped away):</strong> Target >60% (Kekuatan hook 3 detik pertama).</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="tab-aisas" class="section-content">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">Framework AISAS: Algoritma & Psikologi</h2>
+                <p class="text-stone-600">Membuat video saja tidak cukup; Anda harus memahami perilaku konsumen digital. Bagian ini menguraikan tahapan AISAS untuk memastikan video Anda mendapat perhatian, mempertahankan penonton, mudah ditemukan, dan akhirnya menjadi viral melalui *shares*.</p>
+            </div>
+
+            <div class="space-y-4 max-w-3xl mx-auto">
+                
+                
+                <div class="accordion-item bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="accordion-header w-full px-6 py-4 flex justify-between items-center focus:outline-none hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold mr-4 text-lg">A</span>
+                            <h3 class="font-bold text-lg text-stone-800">ATTENTION (Perhatian)</h3>
+                        </div>
+                        <span class="accordion-icon text-stone-400">▼</span>
+                    </button>
+                    <div class="accordion-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6">
+                            <p class="text-stone-600 mb-3">Di YouTube Shorts, Anda bersaing dengan jutaan video lain. Jika Anda tidak mendapat perhatian dalam <strong>3 detik pertama</strong>, penonton akan <em>swipe</em>.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white p-3 rounded border border-emerald-200">
+                                    <strong class="text-emerald-700 block mb-1">Strategi AI:</strong>
+                                    Gunakan ChatGPT untuk membuat 10 variasi <em>Hook</em> kalimat pertama yang memicu rasa penasaran.
+                                </div>
+                                <div class="bg-white p-3 rounded border border-orange-200">
+                                    <strong class="text-orange-700 block mb-1">Eksekusi Visual:</strong>
+                                    Visual tidak terduga, pergerakan cepat, dan teks tebal (bold caption) di detik 0-3.
+                                </div>
+                            </div>
+                            <div class="mt-3 p-3 bg-stone-800 text-stone-200 rounded italic text-sm">
+                                Contoh Hook: "Inilah alasan mengapa Anda selalu merasa miskin menurut psikologi..."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="accordion-item bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="accordion-header w-full px-6 py-4 flex justify-between items-center focus:outline-none hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold mr-4 text-lg">I</span>
+                            <h3 class="font-bold text-lg text-stone-800">INTEREST (Ketertarikan)</h3>
+                        </div>
+                        <span class="accordion-icon text-stone-400">▼</span>
+                    </button>
+                    <div class="accordion-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6">
+                            <p class="text-stone-600 mb-3">Setelah berhenti <em>swipe</em>, Anda harus menahan mereka. Jangan biarkan ada jeda kosong (<em>dead air</em>).</p>
+                            <ul class="list-disc list-inside text-stone-600 text-sm space-y-2">
+                                <li><strong>Storytelling Dinamis:</strong> Alur cerita yang terus bergerak maju.</li>
+                                <li><strong>Peran AI:</strong> Gunakan AI editor untuk memotong keheningan secara otomatis.</li>
+                                <li><strong>Retensi Visual:</strong> Ganti visual/gambar setiap 2-3 detik (B-roll) agar mata penonton tidak bosan. Transisi mulus wajib.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="accordion-item bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="accordion-header w-full px-6 py-4 flex justify-between items-center focus:outline-none hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold mr-4 text-lg">S</span>
+                            <h3 class="font-bold text-lg text-stone-800">SEARCH (Pencarian)</h3>
+                        </div>
+                        <span class="accordion-icon text-stone-400">▼</span>
+                    </button>
+                    <div class="accordion-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6">
+                            <p class="text-stone-600 mb-3">Meski algoritma Shorts berbasis rekomendasi, optimasi SEO tetap vital untuk umur konten jangka panjang.</p>
+                            <div class="bg-white p-4 rounded border border-stone-200 text-sm">
+                                <strong class="block mb-2 text-stone-800">Langkah Optimasi:</strong>
+                                <ol class="list-decimal list-inside space-y-1 text-stone-600">
+                                    <li>Minta AI meriset <em>keyword</em> bervolume tinggi, kompetisi rendah.</li>
+                                    <li>Letakkan kata kunci utama di <strong>Judul</strong>, <strong>Deskripsi</strong>, dan <strong>Hashtag</strong> (#shorts, #niche).</li>
+                                    <li>Perhatikan <em>Voice Over</em>: YouTube "mendengarkan" audio Anda untuk mengkategorikan konten.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="accordion-item bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="accordion-header w-full px-6 py-4 flex justify-between items-center focus:outline-none hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold mr-4 text-lg">A</span>
+                            <h3 class="font-bold text-lg text-stone-800">ACTION (Tindakan)</h3>
+                        </div>
+                        <span class="accordion-icon text-stone-400">▼</span>
+                    </button>
+                    <div class="accordion-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6">
+                            <p class="text-stone-600 mb-3">Apa yang Anda ingin penonton lakukan setelah menonton? Berikan <em>Call to Action</em> (CTA) yang jelas namun tidak memaksa.</p>
+                            <div class="flex flex-col space-y-2">
+                                <div class="bg-white p-2 rounded text-sm text-stone-700 border-l-4 border-orange-500">▶ "Subscribe untuk fakta aneh lainnya besok!"</div>
+                                <div class="bg-white p-2 rounded text-sm text-stone-700 border-l-4 border-orange-500">▶ "Klik link di bio untuk mendapatkan tools AI ini."</div>
+                                <div class="bg-white p-2 rounded text-sm text-stone-500 italic">Tips: Gunakan elemen visual panah atau animasi tombol Subscribe di akhir video.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="accordion-item bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="accordion-header w-full px-6 py-4 flex justify-between items-center focus:outline-none hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold mr-4 text-lg">S</span>
+                            <h3 class="font-bold text-lg text-stone-800">SHARE (Berbagi)</h3>
+                        </div>
+                        <span class="accordion-icon text-stone-400">▼</span>
+                    </button>
+                    <div class="accordion-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6">
+                            <p class="text-stone-600 mb-3">Ini adalah <em>holy grail</em> video pendek. Algoritma akan meledakkan <em>views</em> jika banyak yang membagikan.</p>
+                            <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                                <strong class="text-emerald-800 block mb-2">Resep Konten Shareable:</strong>
+                                <ul class="list-none space-y-2 text-sm text-emerald-900">
+                                    <li>🤝 <strong>Relatable:</strong> Mewakili perasaan penonton ("Wah, ini aku banget!").</li>
+                                    <li>📚 <strong>Educative:</strong> Sangat berguna ("Ini bermanfaat, save & share ke grup").</li>
+                                    <li>🤯 <strong>Surprising:</strong> Mengejutkan ("Aku harus kirim ini ke si Budi!").</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.section-content');
+        let chartInitialized = false;
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                
+                btn.classList.add('active');
+
+                
+                const targetId = btn.getAttribute('data-target');
+                sections.forEach(sec => {
+                    sec.classList.remove('active');
+                    if(sec.id === targetId) {
+                        sec.classList.add('active');
+                    }
+                });
+
+                
+                if(targetId === 'tab-poac' && !chartInitialized) {
+                    initChart();
+                    chartInitialized = true;
+                }
+            });
+        });
+
+        
+        const aiToolsData = {
+            'riset': '<strong class="text-emerald-400 text-lg block mb-1">ChatGPT, Google Gemini, Claude</strong>Cocok untuk mencari ide, merangkum data, dan menulis draft naskah.',
+            'suara': '<strong class="text-emerald-400 text-lg block mb-1">ElevenLabs, Murf.ai, TTS CapCut</strong>Mengubah teks menjadi suara (Text-to-Speech) dengan intonasi natural.',
+            'visual': '<strong class="text-emerald-400 text-lg block mb-1">Midjourney, Leonardo AI, Canva AI</strong>Membuat ilustrasi, gambar latar, atau aset visual unik untuk video.',
+            'editor': '<strong class="text-emerald-400 text-lg block mb-1">CapCut, Opus Clip, Veed.io</strong>Auto-caption, memotong jeda otomatis, dan menambahkan efek transisi cepat.'
+        };
+
+        const roleBtns = document.querySelectorAll('.ai-role-btn');
+        const toolDisplay = document.getElementById('ai-tools-display');
+
+        roleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                
+                roleBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-600');
+                    b.classList.add('bg-stone-700');
+                });
+                btn.classList.remove('bg-stone-700');
+                btn.classList.add('bg-emerald-600');
+
+                
+                const role = btn.getAttribute('data-role');
+                toolDisplay.innerHTML = `<div class="animate-pulse">${aiToolsData[role]}</div>`;
+                
+                setTimeout(() => {
+                    toolDisplay.innerHTML = `<div>${aiToolsData[role]}</div>`;
+                }, 50);
+            });
+        });
+
+        
+        const accordions = document.querySelectorAll('.accordion-header');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                const item = this.parentElement;
+                
+                item.classList.toggle('open');
+            });
+        });
+
+        
+        function initChart() {
+            const ctx = document.getElementById('metricsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['APV (Retensi Menonton)', 'VVS (Kekuatan Hook)'],
+                    datasets: [
+                        {
+                            label: 'Kinerja Pemula (Rata-rata)',
+                            data: [40, 30],
+                            backgroundColor: 'rgba(120, 113, 108, 0.5)', 
+                            borderColor: 'rgba(120, 113, 108, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Target Pertumbuhan (Viral)',
+                            data: [70, 60],
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)', 
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Persentase (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
